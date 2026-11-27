@@ -1,5 +1,5 @@
 # E-challan-for-traffic-violation
-n organized and smart Traffic penalty management system
+an organized and smart Traffic penalty management system
 * THIS PROJECT IS MADE USING HTML AND mysQL AND THE CONNECTION IS MADE USING php.
 * THE ESSESNTIAL LINKS AND SOFTWARE NEEDED FOR THIS PROJECT IMPLEMENTATION ARE AS FOLLOWS:
 	1. https://materializecss.com/ : This link is useful in front end development , It provides useful component codes in css and javascript to 
