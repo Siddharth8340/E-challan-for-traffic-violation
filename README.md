@@ -1,4 +1,4 @@
-# E-Challan — Traffic Violation & Penalty Management System
+E-challan-for-traffic-violation
 
 An organized traffic penalty management system built with **PHP**, **MySQL**, and **HTML/CSS**, upgraded with a modern, responsive drop-in stylesheet that preserves all existing PHP logic and HTML markup.
 
