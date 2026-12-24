@@ -45,8 +45,7 @@ Open [the local homepage](http://localhost/E-CHALLAN--master/SOURCE%20CODE/FRONT
 
 ### 4. Verify a fresh installation
 
-- In **Quick challan check**, enter `11925` and click **Check**. The supplied records should show rule `309`, parking in a no-parking zone, and a total of ₹4,350.
-- Try `12476` to see multiple violations on one challan. The total comes from `challan.TOTAL_AMT` and can differ from the sum of the listed penalties.
+- In **Quick challan check**, enter `12495` and click **Check**. The supplied records should show rule `309`, parking in a no-parking zone, and a total of ₹4,350.
 - Scroll to **Violation schedule** and check that the rule codes, names and penalties appear.
 
 These examples refer to the original seed data. A database you have already used may contain different records.
