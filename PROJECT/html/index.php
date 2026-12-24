@@ -14,7 +14,7 @@
 	
     <nav>
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo"><center>E-CHALLAN  </a>
+      <a href="index.php" class="brand-logo"><center>E-CHALLAN  </a>
     </div>
   </nav>
 <CENTER>WELCOME TO ELECTRONIC CHALLAN SERVICES <CENTER>
@@ -31,8 +31,6 @@
     </label>
 <div>
  </p>
-
-
 
 <footer class="page-footer">
           <div class="container">
@@ -53,16 +51,10 @@
           </div>
           <div class="footer-copyright">
             <div class="container">
-            � Gunjala Siddharth
-            
+            � Taffic Police
             </div>
           </div>
         </footer>
- 
-
-
-
-
 
       <!--JavaScript at end of body for optimized loading-->
       <script type="text/javascript" src="js/materialize.min.js"></script>

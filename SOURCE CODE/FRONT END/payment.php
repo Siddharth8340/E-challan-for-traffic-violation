@@ -81,40 +81,32 @@ session_start();
   }
 
 ?>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <html>
     <head>
       <!--Import Google Icon Font-->
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <!--Import materialize.css-->
-      <link type="text/css" rel="stylesheet" href="css/materialize.min.css"  media="screen,projection"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
       <!--Let browser know website is optimized for mobile-->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    </head>
+      <script>
+        window.addEventListener('pageshow', function (event) {
+          const navigation = performance.getEntriesByType('navigation')[0];
+          const returning = event.persisted || navigation?.type === 'back_forward';
+          if (returning && sessionStorage.getItem('echallan.paymentComplete')) {
+            location.replace('index.php');
+          } else {
+            sessionStorage.removeItem('echallan.paymentComplete');
+          }
+        });
+      </script>
+      <link rel="stylesheet" href="css/materialize.min.css?v=<?= filemtime(__DIR__ . '/css/materialize.min.css') ?>">
+</head>
 
     <body>
 <nav>
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo center">E-CHALLAN</a>
+      <a href="index.php" class="brand-logo center">E-CHALLAN</a>
       
     </div>
   </nav>
@@ -138,7 +130,6 @@ session_start();
     </label>
   </p>
 </div>
-
 <div class="row">
         <div class="input-field col s6">
           <input placeholder="11245" id="CVV" type="text" class="validate" name="chal">
@@ -177,8 +168,6 @@ session_start();
           <label for="DATE">EXPIRY DATE</label>
         </div>
       </div>  
-
-
         </div>
         <div class="card-action">
           <button class="btn waves-effect waves-light" type="submit" name="pay">pay</button>
@@ -187,17 +176,7 @@ session_start();
     </div>
   </div>
  </form>
-
-
-
-
 </CENTER>
-
-
-
-
-
-
 <footer class="page-footer">
      
     <div class="container">
@@ -213,19 +192,13 @@ session_start();
                    <li><a class="grey-text text-lighten-3" href="index.php">HOME</a></li>
                   <li><a class="grey-text text-lighten-3" href="driver_login.php">PAY CHALLAN</a></li>
                   <li><a class="grey-text text-lighten-3" href="police_login.php">ISSUE CHALLAN</a></li>
-           
                 </ul>
               </div>
             </div>
           </div>
-
           <div class="footer-copyright">
-       
             <div class="container">
-         
-           <CENTER> �  Gunjala Siddharth
-            </CENTER>
-  
+           <CENTER> � Taffic Police</CENTER>
             </div>
           </div>
         </footer>

@@ -58,18 +58,17 @@ session_start();
       <!--Import Google Icon Font-->
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <!--Import materialize.css-->
-      <link type="text/css" rel="stylesheet" href="css/materialize.min.css"  media="screen,projection"/>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
       <!--Let browser know website is optimized for mobile-->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    </head>
+      <link rel="stylesheet" href="css/materialize.min.css?v=<?= filemtime(__DIR__ . '/css/materialize.min.css') ?>">
+</head>
 
     <body>
 <nav>
 
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo center">E-CHALLAN</a>
+      <a href="index.php" class="brand-logo center">E-CHALLAN</a>
       
     </div>
   </nav>
@@ -79,13 +78,7 @@ session_start();
       <div class="card blue-grey darken-1">
         <div class="card-content white-text">
           <span class="card-title"><CENTER>PAY CHALLAN</CENTER></span>
-         
-
-
-       
-
 <CENTER>
-
 <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" autocomplete="off">
   <?php if(isset($errMSG1)){?>
     <div><span style="color: red;"><?php echo $errMSG1; ?></span></div>
@@ -95,7 +88,7 @@ session_start();
           ENTER THE CHALLAN NO. :
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="chal">
-            <label for="email_inline">11925</label>
+            <label for="email_inline"></label>
             <span class="helper-text" data-error="wrong" data-success="right">Helper text</span>
           </div>
         </div>
@@ -172,7 +165,7 @@ session_start();
        
             <div class="container">
          
-           <CENTER> � Gunjala Siddharth
+           <CENTER> � Taffic Police
             </CENTER>
   
             </div>

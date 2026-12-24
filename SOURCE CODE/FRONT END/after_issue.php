@@ -3,24 +3,18 @@
       <!--Import Google Icon Font-->
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <!--Import materialize.css-->
-      <link type="text/css" rel="stylesheet" href="css/materialize.min.css"  media="screen,projection"/>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
       <!--Let browser know website is optimized for mobile-->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    </head>
+      <link rel="stylesheet" href="css/materialize.min.css?v=<?= filemtime(__DIR__ . '/css/materialize.min.css') ?>">
+</head>
 
     <body>
 <nav>
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo center">E-CHALLAN</a>
-      
+      <a href="index.php" class="brand-logo center">E-CHALLAN</a> 
     </div>
   </nav>
-
-
-
-
 
 <div class="row">
     <div class="col s12 m6">
@@ -58,7 +52,7 @@
               <div class="col 14 offset-l2 s12">
                 <h5 class="white-text">Links</h5>
                 <ul>
-                  <li><a class="grey-text text-lighten-3" href="#!">HOME</a></li>
+                  <li><a class="grey-text text-lighten-3" href="index.php">HOME</a></li>
                   <li><a class="grey-text text-lighten-3" href="#!">PAY CHALLAN</a></li>
                   <li><a class="grey-text text-lighten-3" href="#!">ISSUE CHALLAN</a></li>
            
@@ -71,7 +65,7 @@
        
             <div class="container">
          
-           <CENTER> � Gunjala Siddharth
+           <CENTER> � Taffic Police
             </CENTER>
   
             </div>

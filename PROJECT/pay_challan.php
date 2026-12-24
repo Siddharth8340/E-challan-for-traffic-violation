@@ -57,18 +57,17 @@ session_start();
       <!--Import Google Icon Font-->
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <!--Import materialize.css-->
-      <link type="text/css" rel="stylesheet" href="css/materialize.min.css"  media="screen,projection"/>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
       <!--Let browser know website is optimized for mobile-->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    </head>
+      <link rel="stylesheet" href="css/materialize.min.css?v=<?= filemtime(__DIR__ . '/css/materialize.min.css') ?>">
+</head>
 
     <body>
 <nav>
 
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo center">E-CHALLAN</a>
+      <a href="index.php" class="brand-logo center">E-CHALLAN</a>
       
     </div>
   </nav>
@@ -129,23 +128,6 @@ session_start();
   </div>
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <footer class="page-footer">
      
 		<div class="container">
@@ -171,8 +153,7 @@ session_start();
        
             <div class="container">
          
-           <CENTER> ©  allokik pranshu
-            </CENTER>
+           <CENTER> ï¿½Trafic Police</CENTER>
   
             </div>
           </div>

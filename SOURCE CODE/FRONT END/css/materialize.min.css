@@ -1,0 +1,536 @@
+
+/* ==========================================================================
+   E-Challan Modern Civic Theme — Complete Replacement for css/materialize.min.css
+   Drop-in replacement: Save as css/materialize.min.css (no HTML/PHP edits needed).
+   Works standalone AND safely coexists with index.php's inline styles.
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --ec-bg: #FBF8FF;
+  --ec-surface: #FFFFFF;
+  --ec-surface-low: #F4F2FC;
+  --ec-ink: #1A1B22;
+  --ec-ink-muted: #444653;
+  --ec-primary: #00288E;
+  --ec-primary-hover: #1E40AF;
+  --ec-on-primary: #FFFFFF;
+  --ec-secondary: #006A63;
+  --ec-secondary-container: #99EFE5;
+  --ec-on-secondary-container: #003733;
+  --ec-error: #BA1A1A;
+  --ec-error-container: #FFDAD6;
+  --ec-border: #C4C5D5;
+  --ec-inverse-surface: #2F3037;
+  --ec-inverse-ink: #F1F0FA;
+  --ec-radius-sm: 8px;
+  --ec-radius-md: 12px;
+  --ec-shadow-sm: 0 4px 16px rgba(26, 27, 34, 0.05);
+  --ec-font-headline: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ec-font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background-color: var(--ec-bg) !important;
+  color: var(--ec-ink) !important;
+  font-family: var(--ec-font-body) !important;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: var(--ec-primary);
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Top Navigation (Inner Pages) ---------- */
+nav:not(.topbar) {
+  background-color: var(--ec-surface) !important;
+  border-bottom: 1px solid var(--ec-border) !important;
+  box-shadow: none !important;
+  height: 64px !important;
+  line-height: 64px !important;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+}
+
+nav:not(.topbar) .nav-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+nav:not(.topbar) a.brand-logo,
+nav:not(.topbar) a.brand-logo.center {
+  position: static !important;
+  transform: none !important;
+  color: var(--ec-ink) !important;
+  font-family: var(--ec-font-headline) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+nav:not(.topbar) a.brand-logo::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--ec-primary);
+}
+
+/* ---------- Main Layout & Centering Overrides ---------- */
+body > center,
+body > .row,
+body > form {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto !important;
+  padding: 40px 24px 56px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body > center > form {
+  width: 100%;
+  padding: 0 !important;
+}
+
+body > center > .row,
+body > form > .row,
+.row.valign-wrapper {
+  width: 100% !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
+.row .col.s8,
+.row .col.s12.m6 {
+  float: none !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* ---------- Card Surface (Overrides .blue-grey.darken-1) ---------- */
+.card,
+.card.blue-grey,
+.card.blue-grey.darken-1 {
+  background-color: var(--ec-surface) !important;
+  color: var(--ec-ink) !important;
+  border: 1px solid var(--ec-border) !important;
+  border-radius: var(--ec-radius-md) !important;
+  box-shadow: var(--ec-shadow-sm) !important;
+  margin: 0 !important;
+  overflow: hidden;
+  text-align: left !important;
+  width: 100%;
+}
+
+.card .card-content {
+  padding: 28px 28px 20px !important;
+  color: var(--ec-ink) !important;
+}
+
+.card .card-content.white-text,
+.card .card-content.white-text * {
+  color: var(--ec-ink);
+}
+
+.card .card-content.yellow-text {
+  padding-bottom: 0 !important;
+}
+
+.card .card-content.yellow-text .card-title {
+  color: var(--ec-secondary) !important;
+  margin-bottom: 8px !important;
+}
+
+.card .card-title {
+  font-family: var(--ec-font-headline) !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--ec-ink) !important;
+  margin: 0 0 20px !important;
+  text-align: left !important;
+  display: block !important;
+}
+
+.card .card-title center,
+.card .card-content center {
+  text-align: left !important;
+}
+
+/* ---------- Forms & Inputs ---------- */
+.card form {
+  margin: 0 !important;
+}
+
+.card .row {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-bottom: 16px !important;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.card .col.s12,
+.card .input-field.col.s6,
+.card .input-field.col.s12 {
+  float: none !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ec-ink-muted);
+}
+
+.input-field,
+.input-field.inline {
+  display: flex !important;
+  flex-direction: column-reverse;
+  position: relative;
+  width: 100% !important;
+  margin: 6px 0 0 !important;
+}
+
+.input-field .material-icons.prefix {
+  position: absolute !important;
+  left: 12px !important;
+  bottom: 11px !important;
+  top: auto !important;
+  width: 20px !important;
+  font-size: 18px !important;
+  color: var(--ec-ink-muted) !important;
+  pointer-events: none;
+}
+
+.input-field label {
+  position: static !important;
+  transform: none !important;
+  font-family: var(--ec-font-body) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: var(--ec-ink-muted) !important;
+  margin-bottom: 6px !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em;
+}
+
+.input-field label:empty {
+  display: none;
+}
+
+.input-field input[type="text"],
+.input-field input[type="password"],
+.input-field input[type="email"],
+.input-field input[type="date"],
+.input-field input[type="time"],
+.input-field input[type="number"] {
+  width: 100% !important;
+  height: 44px !important;
+  margin: 0 !important;
+  padding: 10px 14px !important;
+  background-color: var(--ec-surface) !important;
+  color: var(--ec-ink) !important;
+  border: 1px solid var(--ec-border) !important;
+  border-radius: var(--ec-radius-sm) !important;
+  box-shadow: none !important;
+  font-family: var(--ec-font-body) !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  transition: border-color 150ms ease-out, box-shadow 150ms ease-out !important;
+}
+
+.input-field .material-icons.prefix ~ input {
+  padding-left: 40px !important;
+}
+
+.input-field input:focus {
+  border-color: var(--ec-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 40, 142, 0.14) !important;
+  outline: none !important;
+}
+
+.input-field .helper-text {
+  font-size: 12px !important;
+  font-weight: 400;
+  color: var(--ec-ink-muted) !important;
+  margin-top: 4px;
+}
+
+/* Radio buttons (payment.php) */
+.card p label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+[type="radio"]:not(:checked) + span,
+[type="radio"]:checked + span {
+  color: var(--ec-ink) !important;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+
+input[type="radio"].with-gap {
+  accent-color: var(--ec-primary);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Inline validation / status messages */
+span[style*="color: red"] {
+  display: block;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: var(--ec-radius-sm);
+  background-color: var(--ec-error-container) !important;
+  color: var(--ec-error) !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+span[style*="color: green"] {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-top: 6px;
+  border-radius: 9999px;
+  background-color: var(--ec-secondary-container) !important;
+  color: var(--ec-on-secondary-container) !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Challan details grid (pay_challan.php) */
+.card .row .col.s6 {
+  width: 50% !important;
+  padding: 10px 12px !important;
+  background-color: var(--ec-surface-low);
+  border-bottom: 1px solid var(--ec-border);
+}
+
+.card .row .col.s6 span[style*="color: #fff"] {
+  color: var(--ec-ink) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+}
+
+/* ---------- Card Actions & Primary CTA Buttons ---------- */
+.card .card-action {
+  background-color: var(--ec-surface-low) !important;
+  border-top: 1px solid var(--ec-border) !important;
+  padding: 16px 28px !important;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btn,
+button.btn,
+.waves-effect.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px !important;
+  line-height: 44px !important;
+  padding: 0 24px !important;
+  background-color: var(--ec-primary) !important;
+  color: var(--ec-on-primary) !important;
+  border: none !important;
+  border-radius: var(--ec-radius-sm) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  font-family: var(--ec-font-body) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, transform 100ms ease-out !important;
+}
+
+.btn:hover,
+button.btn:hover {
+  background-color: var(--ec-primary-hover) !important;
+}
+
+.btn:focus-visible,
+button.btn:focus-visible {
+  outline: 2px solid var(--ec-primary) !important;
+  outline-offset: 2px !important;
+}
+
+/* ---------- Footer ---------- */
+footer.page-footer {
+  margin-top: auto !important;
+  padding-top: 32px !important;
+  background-color: var(--ec-inverse-surface) !important;
+  color: var(--ec-inverse-ink) !important;
+  width: 100%;
+}
+
+footer.page-footer .container {
+  max-width: 1120px !important;
+  width: calc(100% - 48px) !important;
+  margin: 0 auto !important;
+}
+
+footer.page-footer .container .row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+footer.page-footer h5 {
+  font-family: var(--ec-font-headline) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin: 0 0 8px !important;
+  text-align: left;
+}
+
+footer.page-footer p,
+footer.page-footer a {
+  font-size: 13px !important;
+  color: rgba(241, 240, 250, 0.8) !important;
+  text-decoration: none;
+  margin: 0;
+  text-align: left;
+}
+
+footer.page-footer a:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline;
+}
+
+footer.page-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer.page-footer .footer-copyright {
+  background-color: rgba(0, 0, 0, 0.18) !important;
+  color: rgba(241, 240, 250, 0.72) !important;
+  font-size: 12px !important;
+  min-height: 44px !important;
+  padding: 12px 0 !important;
+}
+
+/* ---------- Responsive Mobile Adaptation ---------- */
+@media (max-width: 640px) {
+  nav:not(.topbar) .nav-wrapper {
+    padding: 0 16px;
+  }
+
+  body > center,
+  body > .row,
+  body > form {
+    padding: 24px 16px 40px !important;
+  }
+
+  .card .card-content {
+    padding: 20px 16px 16px !important;
+  }
+
+  .card .card-action {
+    padding: 14px 16px !important;
+  }
+
+  .btn,
+  button.btn {
+    width: 100%;
+  }
+
+  .card .row .col.s6 {
+    width: 100% !important;
+  }
+
+  .input-field input[type="text"],
+  .input-field input[type="password"] {
+    font-size: 16px !important;
+  }
+
+  footer.page-footer .container {
+    width: calc(100% - 32px) !important;
+  }
+}
+
+
+/* Service selection */
+.home { flex: 1; width: min(100% - 40px, 960px); margin: 0 auto; padding: clamp(36px, 7vw, 84px) 0; }
+.home h1, .home h2, .home h3 { font-family: var(--ec-font-headline); line-height: 1.2; margin: 0; }
+.home h1 { font-size: clamp(30px, 5vw, 48px); letter-spacing: -.035em; margin-top: 12px; }
+.home p { color: var(--ec-ink-muted); margin: 10px 0 0; }
+.home .hero { text-align: center; margin-bottom: 48px; }
+.home .eyebrow { font-weight: 600; color: var(--ec-secondary); }
+.home .service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 20px; margin-top: 20px; }
+.home .service-card {
+  --accent: var(--ec-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--ec-border);
+  border-radius: var(--ec-radius-md);
+  background: var(--ec-surface);
+  color: var(--ec-ink);
+  box-shadow: var(--ec-shadow-sm);
+}
+.home .pay { --accent: var(--ec-secondary); }
+.home .service-card:hover, .home .service-card:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); }
+.home .service-icon { display: grid; place-items: center; width: 48px; height: 48px; background: var(--ec-surface-low); border-radius: var(--ec-radius-md); color: var(--accent); }
+.home .pay .service-icon { background: var(--ec-secondary-container); }
+.home .service-copy { flex: 1; display: flex; flex-direction: column; }
+.home h3 { font-size: 22px; }
+.home .service-copy p { margin-bottom: 28px; }
+.home .service-action { margin-top: auto; display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); }
+.home .material-icons { max-width: 1em; overflow: hidden; }
+footer.page-footer { margin-top: auto; }

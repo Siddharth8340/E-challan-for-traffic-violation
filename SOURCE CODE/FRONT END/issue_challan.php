@@ -161,17 +161,24 @@ session_start();
       <!--Import Google Icon Font-->
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <!--Import materialize.css-->
-      <link type="text/css" rel="stylesheet" href="css/materialize.min.css"  media="screen,projection"/>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
       <!--Let browser know website is optimized for mobile-->
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    </head>
+    <style>
+      #issued { width: min(360px, 90vw); margin: auto; padding: 32px 20px; border: 0; border-radius: 16px; text-align: center; background: white; color: #173449; box-shadow: 0 16px 60px #10273840; }
+      #issued::backdrop { background: rgba(12, 32, 48, .52); }
+      #issued span { display: inline-block; width: 56px; line-height: 56px; border-radius: 50%; background: #dcfce7; color: #137653; font-size: 30px; }
+      #issued h2 { font: 600 21px/1.35 sans-serif; margin: 18px 0 24px; }
+      #issued button { background: #116b55; color: white; border: 0; border-radius: 8px; padding: 10px 36px; cursor: pointer; }
+      #issued button:focus-visible { outline: 2px solid #116b55; outline-offset: 3px; }
+    </style>
+      <link rel="stylesheet" href="css/materialize.min.css?v=<?= filemtime(__DIR__ . '/css/materialize.min.css') ?>">
+</head>
 
     <body>
 <nav>
     <div class="nav-wrapper">
-      <a href="#" class="brand-logo center">E-CHALLAN</a>
+      <a href="index.php" class="brand-logo center">E-CHALLAN</a>
       
     </div>
   </nav>
@@ -182,10 +189,6 @@ session_start();
         <div class="card-content white-text">
           <span class="card-title"><CENTER>ISSUE CHALLAN</CENTER></span>
          
-
-
-       
-
 <CENTER>
 <form method="post" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" autocomplete="off">
 <div class="row">
@@ -213,13 +216,18 @@ session_start();
     <div><span style="color: red;"><?php echo $errMSG; ?></span></div>
     <?php } ?>
     <?php if(isset($errMSG2)){?>
-    <div><span style="color: green;"><?php echo $errMSG2; ?></span></div>
+    <dialog id="issued" aria-labelledby="issued-title">
+      <span aria-hidden="true">&#10003;</span>
+      <h2 id="issued-title">Challan successfully issued</h2>
+      <button type="button" autofocus onclick="this.closest('dialog').close()">OK</button>
+    </dialog>
+    <script>document.getElementById('issued').showModal();</script>
     <?php } ?>
         <div class="col s12">
           NAME:
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="nam">
-            <label for="email_inline">ALLOKIK PRANSHU</label>
+            <label for="email_inline"></label>
           </div>
         </div>
 </div>
@@ -228,7 +236,7 @@ session_start();
           CHALLAN NO. :
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="chal">
-            <label for="email_inline">12476</label>
+            <label for="email_inline"></label>
           </div>
         </div>
 </div>
@@ -237,7 +245,7 @@ session_start();
           PLACE:
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="plc">
-            <label for="email_inline">STATUE CIRCLE</label>
+            <label for="email_inline"></label>
           </div>
         </div>
 </div>
@@ -245,17 +253,16 @@ session_start();
         <div class="col s12">
           DATE :
           <div class="input-field inline">
-            <input id="email_inline" type="text" class="validate" name="dt">
-            <label for="email_inline">2008-01-02</label>
+            <input id="challan_date" type="date" class="validate" name="dt" aria-label="Challan date">
           </div>
         </div>
       </div>
+
 <div class="row">
         <div class="col s12">
           TIME :
           <div class="input-field inline">
-            <input id="email_inline" type="text" class="validate" name="tm">
-            <label for="email_inline">16:01:06</label>
+            <input id="challan_time" type="time" class="validate" name="tm" aria-label="Challan time">
           </div>
         </div>
       </div>
@@ -264,7 +271,7 @@ session_start();
           RULE BROKEN :
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="rb">
-            <label for="email_inline">303-A</label>
+            <label for="email_inline"></label>
           </div>
         </div>
       </div>
@@ -274,26 +281,21 @@ session_start();
           VEHICLE RC NO.:
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="vno">
-            <label for="email_inline">129587</label>
+            <label for="email_inline"></label>
           </div>
         </div>
       </div>
-
-
 
 <div class="row">
         <div class="col s12">
           TOTAL AMOUNT :
           <div class="input-field inline">
             <input id="email_inline" type="text" class="validate" name="amt">
-            <label for="email_inline">370 /- </label>
+            <label for="email_inline"></label>
           </div>
         </div>
       </div>
 
-
-
- 
         </div>
         <div class="card-action">
           <button class="btn waves-effect waves-light" type="submit" name="submit">ISSUE
@@ -342,10 +344,7 @@ session_start();
           <div class="footer-copyright">
        
             <div class="container">
-         
-           <CENTER> � Gunjala Siddharth
-            </CENTER>
-  
+           <CENTER> Taffic Police</CENTER>
             </div>
           </div>
         </footer>

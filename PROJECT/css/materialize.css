@@ -9065,3 +9065,325 @@ input[type=range]::-ms-thumb {
     margin-top: 1.2rem;
   }
 }
+
+:root {
+  --ink: #102844;
+  --action: #0758bd;
+  --line: #d7e1ec;
+  --pad: clamp(18px, 4vw, 36px);
+}
+html body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(ellipse at top, #dceaff, transparent 600px), #f3f7fc;
+  color: var(--ink);
+}
+body nav {
+  background: var(--ink);
+  height: 72px;
+  box-shadow: 0 3px 14px #142f521a;
+}
+body nav .nav-wrapper a.brand-logo {
+  position: static;
+  transform: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  line-height: 72px;
+}
+body nav .brand-logo::before {
+  content: "";
+  width: 32px;
+  height: 36px;
+  background: repeating-linear-gradient(white 0 6px,transparent 6px 10px) center / 3px 100% no-repeat,#ffb531;
+  clip-path: polygon(50% 0,100% 15%,93% 68%,50% 100%,7% 68%,0 15%);
+}
+body :focus-visible {outline: 3px solid #ed9705; outline-offset: 4px}
+body img {max-width: 100%; height: auto}
+
+/* The home footer shares the same row as the two service links. */
+body > center:has(> center > .row > label) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: clamp(48px,10vh,120px);
+  font-size: clamp(20px,3.1vw,40px);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+  padding-inline: 6%;
+}
+body > center > center {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin: 0 -6.818%;
+  font: 16px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+body > center > center > .row {
+  margin: 0;
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+body > center > center > .row > div {width: 100%; margin-top: auto}
+body > center > center > .row > label {
+  width: min(320px,43%);
+  cursor: pointer;
+}
+body > center > center .row > label input.with-gap + span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  height: auto;
+  min-height: 116px;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #12396612;
+  font-size: 17px;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s;
+}
+body > center > center .row > label:first-child input.with-gap + span {background: var(--action); color: white}
+html body > center > center .row > label input.with-gap[type=radio] + span::before {display: none}
+html body > center > center .row > label input.with-gap[type=radio] + span::after {
+  content: "\2192";
+  position: static;
+  transform: none;
+  margin: 0;
+  width: 40px;
+  height: 40px;
+  line-height: 36px;
+  font-size: 25px;
+  background: transparent;
+  border: 1px solid currentColor;
+}
+body > center > center .row > label:is(:hover,:focus-within) input.with-gap + span {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #12396630;
+  outline: 3px solid #ffb531;
+}
+
+/* Forms and receipts */
+body > .row, body > center > .row, body > center > form > .row {
+  width: min(92%,680px);
+  margin: clamp(24px,6vh,72px) auto;
+}
+body .row .col:is(.s8,.s12.m6), body .card .row .col:is(.s12,.input-field) {
+  float: none;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+body .row .row.valign-wrapper {margin: 0 auto; max-width: 470px}
+body .card.blue-grey.darken-1 {
+  background: white !important;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 14px 46px #112e5012;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+body .card.blue-grey .card-content {
+  padding: var(--pad);
+  color: var(--ink) !important;
+}
+body .card .card-content .card-title {
+  text-align: center;
+  font-size: clamp(19px,4vw,25px);
+  font-weight: 750;
+  margin: 0 0 24px;
+}
+body .card .card-content .card-title::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 4px;
+  border-radius: 5px;
+  margin: 12px auto 0;
+  background: #ffb531;
+}
+body .card.blue-grey .card-content.yellow-text {
+  color: #08664e !important;
+  background: #dcf8ee;
+  border-radius: 20px 20px 0 0;
+}
+body .card .yellow-text .card-title {margin: 0}
+body .card .yellow-text .card-title::after {background: #128667}
+body .card .row {margin: 0}
+body .card .row .col.s12:not(form) {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 650;
+}
+body .card .input-field.inline, body .card .row .input-field.col {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 16px;
+  text-align: left;
+}
+html body .card .input-field input.validate + label {
+  position: static;
+  transform: none;
+  order: -1;
+  width: auto;
+  margin: 0 0 5px;
+  color: #405675;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+html body .card .input-field.inline input.validate + label {font-weight: 400; color: #536984}
+html body .card .input-field input.validate {
+  width: 100%;
+  box-sizing: border-box;
+  height: 48px;
+  margin: 0;
+  padding: 0 13px;
+  font-size: 16px;
+  background: #f8faff;
+  border: 1px solid #bccbdd;
+  border-radius: 9px;
+  box-shadow: none;
+  color: var(--ink);
+}
+html body .card .input-field input.validate::placeholder {color: #637590}
+html body .card .input-field input.validate:focus {
+  background: white;
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px #0758bd22;
+}
+html body .card .input-field input.validate.invalid {border-color: #bf2636}
+html body .card .input-field input.validate.valid {border-color: #168569}
+body .card .input-field .prefix {
+  top: auto;
+  bottom: 12px;
+  left: 12px;
+  font-size: 24px;
+  line-height: 24px;
+  width: 24px;
+  overflow: hidden;
+  color: var(--action);
+  pointer-events: none;
+}
+html body .card .input-field .prefix ~ input.validate {padding-left: 46px}
+body .card .input-field .helper-text {margin-top: 4px; color: #536984}
+body .card .card-action {padding: var(--pad); border-color: var(--line)}
+body .card form .card-action {padding: 6px 0 0; border: 0}
+body .card button.btn {
+  width: 100%;
+  background: var(--action);
+  border-radius: 10px;
+  height: auto;
+  min-height: 48px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  box-shadow: 0 4px 10px #0758bd22;
+}
+body .card button.btn:hover,body .card button.btn:focus {background: #073f89}
+body .card label input.with-gap + span {color: var(--ink); margin: 8px 10px 22px; font-weight: 600}
+body .card label input:focus-visible + span {outline: 2px solid var(--action)}
+body .card .row .col.s6:not(.input-field) {padding: 12px; text-align: left; border-bottom: 1px solid var(--line)}
+body .card span[style*="#fff"] {color: var(--ink) !important; font-size: 14px}
+body .card span[style*="red"], body .card span[style*="green"] {
+  display: block;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #a72232 !important;
+}
+body .card span[style*="green"] {background: #dcf8ee; color: #08664e !important}
+body table {display: block; overflow-x: auto; background: white}
+body th {background: var(--ink); color: white}
+body th,body td {padding: 12px}
+body .dropdown-content {border-radius: 10px}
+body .dropdown-content li > :is(a,span) {color: var(--action)}
+
+/* Footer */
+body footer.page-footer {
+  margin-top: auto;
+  background: var(--ink);
+  text-align: left;
+  padding-top: 28px;
+  font: 15px/1.5 "Segoe UI",system-ui,sans-serif;
+}
+body .page-footer .container {width: min(90%,1060px)}
+body .page-footer .row {display: flex; justify-content: space-between; gap: 20px}
+body .page-footer .row::after {display: none}
+body .page-footer .row .col {width: auto; margin: 0; padding: 0}
+body .page-footer h5 {font-size: 16px; letter-spacing: .06em; margin: 0 0 6px; font-weight: 700}
+body .page-footer p,body .page-footer ul {margin: 0}
+body .page-footer ul {display: flex; flex-wrap: wrap; gap: 0 18px}
+body .page-footer li a {display: inline-block; padding: 10px 0; font-size: 13px; font-weight: 600}
+body .page-footer li a:hover {text-decoration: underline; text-underline-offset: 5px}
+body .page-footer .footer-copyright {background: #0a1e35; font-size: 13px}
+@media (max-width: 740px) {
+  body .page-footer .row {flex-direction: column}
+  body > center > center > .row > label {width: min(90%,430px)}
+  body > center > center .row > label input.with-gap + span {min-height: 80px; padding: 16px}
+  body > center > center > .row {align-content: flex-start; flex-direction: column; align-items: center}
+}
+@media (max-width: 480px) {
+  body .card .row .col.s6:not(.input-field) {width: 100%}
+  body .card label input.with-gap + span {font-size: 13px; margin: 8px 2px 16px; padding-left: 26px}
+  body .page-footer ul {gap: 0 12px}
+}
+@media (prefers-reduced-motion: reduce) {
+  body .card button.btn,body > center > center .row > label input.with-gap + span {transition: none}
+}
+
+/* XAMPP homepage with service cards */
+body nav.topbar {background:#102844; border:0}
+body nav.topbar .nav-wrapper {display:flex; align-items:center; justify-content:space-between}
+body nav.topbar .nav-wrapper a.brand-logo {color:white !important; letter-spacing:.01em; line-height:1.2}
+body nav.topbar .brand-logo::before {display:none}
+body nav.topbar .brand-mark {background:#ffb531; color:#102844}
+body nav.topbar .brand-mark i {height:auto; line-height:1}
+body nav.topbar .nav-note {color:#dbe9ff}
+body main .hero {background:linear-gradient(110deg,#fff 58%,#deebff); color:#102844; border:1px solid #cbdcf2; box-shadow:0 10px 35px #1028440d}
+body main .hero::after {border-color:#0758bd22; box-shadow:0 0 0 32px #0758bd08,0 0 0 66px #0758bd08; pointer-events:none}
+body main .hero .eyebrow {color:#0758bd; border-left:4px solid #ffb531; padding-left:12px}
+body main .hero p {color:#405675}
+body main .services .service-card {border-top:4px solid #0758bd}
+body main .services .service-card.pay {border-top-color:#087663}
+body main .service-card .service-action {padding:10px 16px; background:#0758bd; color:white; border-radius:9px}
+body main .service-card.pay .service-action {background:#087663}
+body main .service-card:focus-visible {outline:3px solid #ed9705}
+body main .service-icon i,body main .service-action i,body nav.topbar .brand-mark i {max-width:100%; overflow:hidden}
+body main .service-action i {width:18px}
+body main .service-copy {min-width:0}
+body footer.page-footer:has(.footer-inner) {padding:26px 5% 18px}
+@media(max-width:480px){
+  body main .service-grid .service-card {flex-direction:column; gap:10px}
+  body main .service-icon {width:48px; flex-basis:48px; height:48px}
+  body main .hero h1 {font-size:29px}
+}
+
+/* The browser splits the homepage link around the center element. */
+body nav:not(.topbar) .nav-wrapper {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+body nav:not(.topbar) .nav-wrapper a.brand-logo {
+  width: fit-content;
+  line-height: 1.2;
+  margin: auto;
+}
+body nav:not(.topbar) .nav-wrapper a.brand-logo:empty {display: none}
